@@ -29,7 +29,7 @@
 .header-index__hub { fill: var(--accent); stroke: rgba(238,243,247,.96); stroke-width: 1.1; }
 .header-index__value { position: absolute; z-index: 1; display: grid; place-items: center; min-width: 1.45rem; height: .95rem; border-radius: 999px; background: rgba(238,243,247,.88); color: #075f9c; font-size: .58rem; font-weight: 800; line-height: 1; letter-spacing: .045em; text-shadow: 0 0 .55rem #eef3f7; animation: header-index-value-in 260ms cubic-bezier(.22,1,.36,1) both; }
 @keyframes header-index-value-in { from { opacity: 0; transform: translateY(.2rem) scale(.88); } }
-/* TP3D's "Quay về" (tp3d.vn's tp3d-back.js, loaded by index.html, shown to a visitor who came from tp3d.vn): in the middle, as on every Tân Phong site (owner request, 2026-12-11), just under the header's row, so clear of the menu there. */
+/* TP3D's "Quay về" (tp3d.vn's tp3d-back.js, loaded by index.html, always shown): in the middle, as on every Tân Phong site (owner request, 2026-12-11), just under the header's row, so clear of the menu there. */
 tp3d-back { top: calc(max(1.65rem,calc(env(safe-area-inset-top) + .65rem)) + 2.75rem + .5rem); }
 .story-root { position: relative; z-index: 2; width: 100%; overflow-x: clip; }
 .story-section { --story-copy-width: min(53rem,45vw); position: relative; display: grid; align-items: center; width: 100%; min-height: 100svh; padding: 7rem max(var(--page-pad),env(safe-area-inset-right)) 5rem max(var(--page-pad),env(safe-area-inset-left)); pointer-events: none; }

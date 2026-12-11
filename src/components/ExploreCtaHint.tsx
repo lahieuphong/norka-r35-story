@@ -236,6 +236,15 @@ export function ExploreCtaHint({
     return () => observer.disconnect();
   }, [ready]);
 
+  // TP3D's "Quay về" (index.html) always shows and can be pressed: a modal dialog
+  // dims and blocks the page around it, so the button stands in it while it is up.
+  useLayoutEffect(() => {
+    const back = document.querySelector('tp3d-back');
+    if (!ready || !dialogRef.current || !back) return;
+    dialogRef.current.append(back);
+    return () => document.body.append(back);
+  }, [ready]);
+
   useEffect(() => {
     if (!ready) return;
     const dialog = dialogRef.current;
