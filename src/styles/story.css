@@ -4,7 +4,9 @@
 .canvas-shell.is-interactive,.canvas-shell.is-interactive canvas { pointer-events: auto; cursor: grab; }
 .canvas-shell.is-interactive canvas:active { cursor: grabbing; }
 .visual-vignette { position: fixed; z-index: 1; inset: 0; pointer-events: none; background: radial-gradient(circle at 52% 45%,transparent 40%,rgba(35,52,68,.15) 100%); }
-.site-header { position: fixed; z-index: 30; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; padding: max(1.65rem,calc(env(safe-area-inset-top) + .65rem)) max(var(--page-pad),env(safe-area-inset-right)) 1.65rem max(var(--page-pad),env(safe-area-inset-left)); pointer-events: none; transition: opacity 300ms ease; }
+/* The top of the header's row, and of the loader's, which stands where the header will be. */
+:root { --row-top: max(1.65rem,calc(env(safe-area-inset-top) + .65rem)); }
+.site-header { position: fixed; z-index: 30; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 2rem; padding: var(--row-top) max(var(--page-pad),env(safe-area-inset-right)) 1.65rem max(var(--page-pad),env(safe-area-inset-left)); pointer-events: none; transition: opacity 300ms ease; }
 .site-header::before { position: absolute; z-index: -1; inset: 0; height: 7.5rem; content: ""; pointer-events: none; background: linear-gradient(180deg,rgba(238,243,247,.96) 0%,rgba(238,243,247,.72) 52%,rgba(238,243,247,0) 100%); }
 .site-header a { pointer-events: auto; text-decoration: none; }
 .site-header.is-muted { opacity: .26; pointer-events: none; }
@@ -13,7 +15,7 @@
 .wordmark__logo { display: block; flex: 0 0 auto; width: 2.4rem; height: 2.4rem; padding: .32rem; border-radius: 50%; background: var(--brand-blue); box-shadow: 0 .35rem 1rem rgba(15,54,82,.2); object-fit: contain; object-position: 50% 50%; }
 .wordmark__text { display: inline-flex; align-items: baseline; gap: .42rem; }
 .wordmark strong { color: var(--accent); font-size: 1.03rem; font-weight: 800; }
-.site-header nav { display: flex; gap: clamp(1.2rem,3vw,3rem); color: rgba(11,24,38,.66); font-size: .72rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
+.site-header nav { display: grid; grid-auto-flow: column; gap: clamp(1.2rem,3vw,3rem); color: rgba(11,24,38,.66); font-size: .72rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
 .site-header nav a { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; transition: color 180ms ease; }
 .site-header nav a:hover,.site-header nav a.is-active { color: #0b75b9; }
 .header-index { --story-progress: 8.333; --story-wheel-turn: 0turn; --wheel-size: 2.4rem; justify-self: end; display: inline-flex; align-items: center; min-height: 2.75rem; color: rgba(11,24,38,.48); font-variant-numeric: tabular-nums; }
@@ -29,8 +31,21 @@
 .header-index__hub { fill: var(--accent); stroke: rgba(238,243,247,.96); stroke-width: 1.1; }
 .header-index__value { position: absolute; z-index: 1; display: grid; place-items: center; min-width: 1.45rem; height: .95rem; border-radius: 999px; background: rgba(238,243,247,.88); color: #075f9c; font-size: .58rem; font-weight: 800; line-height: 1; letter-spacing: .045em; text-shadow: 0 0 .55rem #eef3f7; animation: header-index-value-in 260ms cubic-bezier(.22,1,.36,1) both; }
 @keyframes header-index-value-in { from { opacity: 0; transform: translateY(.2rem) scale(.88); } }
-/* TP3D's "Quay về" (tp3d.vn's tp3d-back.js, loaded by index.html, always shown): in the middle, as on every Tân Phong site (owner request, 2026-12-11), just under the header's row, so clear of the menu there. */
-tp3d-back { top: calc(max(1.65rem,calc(env(safe-area-inset-top) + .65rem)) + 2.75rem + .5rem); }
+/* TP3D's "Quay về" (tp3d.vn's tp3d-back.js, loaded by index.html, always shown): in the middle of the header's row and on its line, as on every Tân Phong site (owner request, 2026-12-15: under the row it hung apart). The row is 2.75rem; the button 42px, 44px on a phone. Where the menu shows, its two halves part for it. */
+tp3d-back { top: calc(var(--row-top) + 1px); }
+@media (max-width: 480px), (pointer: coarse) {
+  tp3d-back { top: var(--row-top); }
+}
+body:has(tp3d-back) .site-header nav { grid-template-columns: repeat(2,1fr) 9rem repeat(2,1fr); justify-items: end; }
+body:has(tp3d-back) .site-header nav a:nth-child(3) { grid-column: 4; justify-self: start; }
+body:has(tp3d-back) .site-header nav a:nth-child(4) { grid-column: 5; justify-self: start; }
+/* On a narrow phone the name would meet it: the logo stands for it, and the loader's REAL-TIME 3D goes where it would too. */
+@media (max-width: 459px) {
+  body:has(tp3d-back) :is(.wordmark__text,.loading-screen__brand > span) { display: none; }
+}
+@media (max-width: 369px) {
+  body:has(tp3d-back) .loading-screen__topline > span:last-child { display: none; }
+}
 .story-root { position: relative; z-index: 2; width: 100%; overflow-x: clip; }
 .story-section { --story-copy-width: min(53rem,45vw); position: relative; display: grid; align-items: center; width: 100%; min-height: 100svh; padding: 7rem max(var(--page-pad),env(safe-area-inset-right)) 5rem max(var(--page-pad),env(safe-area-inset-left)); pointer-events: none; }
 .story-section__copy-slot { width: var(--story-copy-width); }
@@ -175,7 +190,7 @@ tp3d-back { top: calc(max(1.65rem,calc(env(safe-area-inset-top) + .65rem)) + 2.7
 .attribution { position: absolute; left: max(var(--page-pad),env(safe-area-inset-left)); right: max(var(--page-pad),env(safe-area-inset-right)); bottom: 1.8rem; display: flex; justify-content: space-between; gap: 2rem; padding-top: 1rem; border-top: 1px solid rgba(11,34,54,.14); color: rgba(11,24,38,.68); font-size: .62rem; line-height: 1.45; letter-spacing: .04em; pointer-events: none; }
 .attribution p { width: auto; max-width: 44rem; margin: 0; color: inherit; font-size: inherit; line-height: inherit; }
 .experience--explore .story-section__copy,.experience--explore .attribution { opacity: 0 !important; pointer-events: none; }
-.loading-screen { position: fixed; z-index: 100; inset: 0; isolation: isolate; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; padding: max(1.75rem,calc(env(safe-area-inset-top) + .75rem)) max(var(--page-pad),env(safe-area-inset-right)) max(2rem,calc(env(safe-area-inset-bottom) + .75rem)) max(var(--page-pad),env(safe-area-inset-left)); background: #e8edf2; color: var(--text); }
+.loading-screen { position: fixed; z-index: 100; inset: 0; isolation: isolate; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; padding: var(--row-top) max(var(--page-pad),env(safe-area-inset-right)) max(2rem,calc(env(safe-area-inset-bottom) + .75rem)) max(var(--page-pad),env(safe-area-inset-left)); background: #e8edf2; color: var(--text); }
 .loading-screen__topline { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; color: rgba(11,24,38,.68); font-size: .66rem; font-weight: 650; letter-spacing: .17em; }
 .loading-screen__brand { display: inline-flex; align-items: center; gap: .65rem; }
 .loading-screen__logo { display: block; flex: 0 0 auto; width: 2.4rem; height: 2.4rem; padding: .32rem; border-radius: 50%; background: var(--brand-blue); box-shadow: 0 .35rem 1rem rgba(15,54,82,.2); object-fit: contain; object-position: 50% 50%; }
@@ -346,12 +361,11 @@ tp3d-back { top: calc(max(1.65rem,calc(env(safe-area-inset-top) + .65rem)) + 2.7
   .explore-overlay__drive-hud { width: min(11.25rem,calc(100vw - var(--explore-drive-orb-size) - 2.1rem)); min-height: 3.8rem; gap: .55rem; padding: .6rem .58rem; }
 }
 @media (max-width: 1024px) and (orientation: portrait) {
-  :root { --page-pad: 1.2rem; }
-  .site-header { grid-template-columns: 1fr auto; padding-top: max(1.15rem,calc(env(safe-area-inset-top) + .5rem)); }
+  :root { --page-pad: 1.2rem; --row-top: max(1.15rem,calc(env(safe-area-inset-top) + .5rem)); }
+  .site-header { grid-template-columns: 1fr auto; }
   .wordmark__logo { width: 2.1rem; height: 2.1rem; }
   .site-header nav { display: none; }
   .header-index { --wheel-size: 2.1rem; grid-column: 2; }
-  tp3d-back { top: calc(max(1.15rem,calc(env(safe-area-inset-top) + .5rem)) + 2.75rem + .5rem); }
   .story-section { --story-copy-width: 100%; align-items: end; padding-top: 5.5rem; padding-bottom: 12svh; }
   .story-section__copy-viewport { top: 5.5rem; right: max(var(--page-pad),env(safe-area-inset-right)); bottom: 12svh; left: max(var(--page-pad),env(safe-area-inset-left)); justify-content: flex-end; width: auto; }
   .story-section__copy,.story-section__copy > p { width: 100%; }
@@ -366,8 +380,8 @@ tp3d-back { top: calc(max(1.65rem,calc(env(safe-area-inset-top) + .65rem)) + 2.7
   #rear-seat-detail { align-items: start; }
   #rear-seat-detail { --story-copy-width: 100%; }
   #rear-seat-detail .story-section__copy-viewport { justify-content: flex-start; }
-  /* Its words stand at the top: under "Quay về" while it shows. */
-  body:has(tp3d-back) #rear-seat-detail .story-section__copy-viewport { top: calc(max(1.15rem,calc(env(safe-area-inset-top) + .5rem)) + 6.75rem); }
+  /* Its words stand at the top: under the header's row, a notch's too. */
+  #rear-seat-detail .story-section__copy-viewport { top: max(5.5rem,calc(var(--row-top) + 4.25rem)); }
   #rear-seat-detail .story-section__copy::before { inset: -3rem -1.2rem -5rem; background: linear-gradient(180deg,rgba(8,9,11,.92) 0%,rgba(8,9,11,.68) 52%,rgba(8,9,11,0) 100%); }
   #hero { grid-template-rows: minmax(0,1fr) auto; align-items: stretch; gap: 1rem; padding-bottom: max(1rem,env(safe-area-inset-bottom)); }
   #hero .story-section__copy-slot { align-self: center; }
@@ -380,7 +394,7 @@ tp3d-back { top: calc(max(1.65rem,calc(env(safe-area-inset-top) + .65rem)) + 2.7
   .attribution p + p { margin-top: .3rem; }
   .explore-overlay__actions { top: max(1rem,calc(env(safe-area-inset-top) + .5rem)); }
   .explore-overlay__drive-hud { bottom: max(1rem,calc(env(safe-area-inset-bottom) + .5rem)); left: max(1rem,calc(env(safe-area-inset-left) + .5rem)); }
-  .loading-screen { padding-top: max(1.2rem,calc(env(safe-area-inset-top) + .5rem)); padding-bottom: max(1.2rem,calc(env(safe-area-inset-bottom) + .5rem)); }
+  .loading-screen { padding-bottom: max(1.2rem,calc(env(safe-area-inset-bottom) + .5rem)); }
   .loading-screen__logo { width: 2.1rem; height: 2.1rem; }
 }
 @media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
@@ -407,8 +421,8 @@ tp3d-back { top: calc(max(1.65rem,calc(env(safe-area-inset-top) + .65rem)) + 2.7
   .site-header { grid-template-columns: 1fr auto; }
   .site-header nav { display: none; }
   .header-index { grid-column: 2; }
-  /* The explore controls reach the middle: under "Quay về" while it shows. */
-  body:has(tp3d-back) .explore-overlay__actions { top: calc(max(1.15rem,calc(env(safe-area-inset-top) + .5rem)) + 6.75rem); }
+  /* The explore controls reach the middle: under the row "Quay về" stands in. */
+  body:has(tp3d-back) .explore-overlay__actions { top: calc(var(--row-top) + 3.25rem); }
 }
 @media (forced-colors: active) {
   .explore-cta-hint::backdrop { background: rgba(0,0,0,.72); }
@@ -448,12 +462,10 @@ tp3d-back { top: calc(max(1.65rem,calc(env(safe-area-inset-top) + .65rem)) + 2.7
   #hero .story-section__copy-viewport { padding-top: .75rem; }
 }
 @media (max-height: 650px) and (orientation: landscape) {
-  :root { --page-pad: clamp(1.2rem,4vw,2.1rem); }
-  .site-header { grid-template-columns: 1fr auto; padding-top: max(.75rem,calc(env(safe-area-inset-top) + .35rem)); padding-bottom: .75rem; }
+  :root { --page-pad: clamp(1.2rem,4vw,2.1rem); --row-top: max(.75rem,calc(env(safe-area-inset-top) + .35rem)); }
+  .site-header { grid-template-columns: 1fr auto; padding-bottom: .75rem; }
   .site-header nav { display: none; }
   .header-index { --wheel-size: 2rem; grid-column: 2; }
-  /* No menu in the header here: "Quay về" takes its place, and a phone's explore controls stand under that row. */
-  tp3d-back { top: max(.75rem,calc(env(safe-area-inset-top) + .35rem)); }
   .wordmark__logo,.loading-screen__logo { width: 2rem; height: 2rem; }
   .story-section { padding-top: 4.75rem; padding-bottom: 1.75rem; }
   .story-section__copy-viewport { top: 4.75rem; bottom: 1.75rem; }
@@ -465,9 +477,6 @@ tp3d-back { top: calc(max(1.65rem,calc(env(safe-area-inset-top) + .65rem)) + 2.7
   #hero .story-section__copy-slot { align-self: center; }
   #hero .attribution { position: static; align-self: end; width: 100%; font-size: .54rem; }
   .story-section__rail { display: none; }
-}
-@media (max-width: 767px) and (max-height: 650px) and (orientation: landscape) {
-  body:has(tp3d-back) .explore-overlay__actions { top: calc(max(.75rem,calc(env(safe-area-inset-top) + .35rem)) + 3.25rem); }
 }
 @media (max-height: 480px) {
   .explore-cta-hint__card { padding: .8rem .9rem .72rem; }
@@ -500,13 +509,14 @@ tp3d-back { top: calc(max(1.65rem,calc(env(safe-area-inset-top) + .65rem)) + 2.7
 }
 /* The lowest phones: the hint's card, over its control, leaves "Quay về" its row. */
 @media (max-height: 340px) and (orientation: landscape) {
-  tp3d-back { top: .35rem; }
   .explore-cta-hint__card > p:not(.explore-cta-hint__eyebrow) { display: none; }
 }
 /* Embedded previews and split panes can be far shorter than a normal device viewport. */
 @media (max-height: 320px) and (orientation: landscape) {
   .explore-overlay { --explore-drive-orb-size: 3.75rem; --explore-drive-orb-edge: .45rem; }
   .site-header,#hero .attribution { display: none; }
+  /* No header row here: "Quay về" stands at the top, clear of the hint's card. */
+  tp3d-back { top: .35rem; }
   .story-section,#rear-seat-detail { --story-copy-width: min(42rem,calc(100vw - var(--page-pad) - var(--page-pad))); }
   .story-section { padding-top: max(.25rem,env(safe-area-inset-top)); padding-bottom: max(.25rem,env(safe-area-inset-bottom)); }
   .story-section__copy-viewport { top: max(.25rem,env(safe-area-inset-top)); bottom: max(.25rem,env(safe-area-inset-bottom)); }
